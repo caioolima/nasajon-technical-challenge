@@ -7,14 +7,20 @@ from typing import List, Dict, Any, Optional
 from unidecode import unidecode
 from rapidfuzz import process, utils
 
+import os
+from dotenv import load_dotenv
+
 # Configuração de logging profissional
 logging.basicConfig(level=logging.INFO, format='%(levelname)s: %(message)s')
 logger = logging.getLogger(__name__)
 
-# Infraestrutura fornecida pelo desafio
-SUPABASE_URL = "https://mynxlubykylncinttggu.supabase.co"
-SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im15bnhsdWJ5a3lsbmNpbnR0Z2d1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjUxODg2NzAsImV4cCI6MjA4MDc2NDY3MH0.Z-zqiD6_tjnF2WLU167z7jT5NzZaG72dWH0dpQW1N-Y"
-SUBMIT_URL = "https://mynxlubykylncinttggu.functions.supabase.co/ibge-submit"
+# Load environment variables
+load_dotenv()
+
+# Infraestrutura (Injetada via .env para segurança)
+SUPABASE_URL = os.getenv("SUPABASE_URL")
+SUPABASE_ANON_KEY = os.getenv("SUPABASE_ANON_KEY")
+SUBMIT_URL = os.getenv("SUBMIT_URL")
 
 # Normalização básica pra busca
 def normalize_text(val: Any) -> str:
